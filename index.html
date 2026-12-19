@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>용의 기사 2 리포지드 버전</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="원작 DOS 한국어판 「용의 기사 2」의 비공식 팬메이드 AI 리마스터 프로젝트. 체험판(1~5장) 다운로드.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Project Reforged">
+<meta property="og:title" content="용의 기사 2 리포지드 버전 — 체험판">
+<meta property="og:description" content="원작 DOS 한국어판 「용의 기사 2」의 비공식 팬메이드 AI 리마스터. 1~5장 체험판, Windows · Android.">
+<meta property="og:url" content="https://project-reforged.github.io/fd2r/">
+<meta property="og:image" content="https://project-reforged.github.io/fd2r/img/trailer.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=New+Rocker&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* 게임 창의 남색 판과 은금 테두리를 페이지로: 한 단의 읽는 줄(최대 1040px), 1단계는 큰 그림, 2단계는 두 칸 표 */
+:root {
+  --bg: #0d1120;
+  --band: #121831;
+  --panel: #18213d;
+  --panel-hi: #202b4e;
+  --line: #34406a;
+  --fg: #e9ebf3;
+  --mute: #a3aac3;
+  --gold: #f0c46a;
+  --ember: #e8743b;
+  --ok: #7fd39a;
+  --font: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --brand: "New Rocker", "Noto Sans KR", serif;
+  --wrap: 1040px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 16px/1.7 var(--font);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;          /* 한국어도 단어(어절) 단위로 줄을 바꿈 */
+  overflow-wrap: anywhere;       /* 칸보다 긴 한 단어(주소 등)만 그 안에서 끊음 */
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--band); }
+a { color: var(--gold); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+img { max-width: 100%; display: block; }
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* 팀 헤더와 프로젝트 탭 */
+.team { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--band); border-bottom: 1px solid var(--line); }
+.team .wrap { display: flex; align-items: center; gap: 24px; min-height: 56px; flex-wrap: wrap; }
+.team .brand { font: 400 22px/1 var(--brand); color: var(--gold); letter-spacing: 0.04em; text-decoration: none; padding-block: 10px; }
+.team nav { display: flex; gap: 4px; align-self: stretch; }
+.team nav a { display: flex; align-items: center; padding: 0 14px; color: var(--mute); text-decoration: none; font-weight: 500; font-size: 15px; border-bottom: 2px solid transparent; }
+.team nav a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--gold); }
+
+/* 맨 위 */
+.hero { padding-block: 40px 48px; text-align: center; background: radial-gradient(ellipse at 50% 0%, #1d2650 0%, var(--bg) 70%); }
+.brandrow { display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; }
+.hero .logo { height: 150px; width: auto; max-width: 100%; }
+.titles { text-align: left; min-width: 0; }
+.hero h1 { margin: 0 0 2px; font-size: clamp(26px, 4vw, 38px); line-height: 1.25; font-weight: 900; letter-spacing: -0.01em; text-wrap: balance; }
+.hero .sub { margin: 0; color: var(--mute); font-weight: 500; font-size: 18px; }
+.hero .meta { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+@media (max-width: 720px) { .hero .logo { height: auto; width: min(360px, 100%); } .titles { text-align: center; } .hero .meta { justify-content: center; } }
+.chip { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+.chip.trial { background: var(--ember); color: #1a0d05; }
+.chip.ver { border: 1px solid var(--line); color: var(--fg); font-variant-numeric: tabular-nums; }
+.hero .lead { max-width: 36em; margin: 16px auto 0; color: var(--fg); text-wrap: balance; }
+.trailer { position: relative; display: block; max-width: 520px; margin: 24px auto 0; border-radius: 10px; overflow: hidden; }
+.trailer img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.trailer .play { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; opacity: 0.9; transition: opacity 0.2s; }
+.trailer:hover .play { opacity: 1; }
+.trailer-frame { display: block; width: 100%; max-width: 520px; aspect-ratio: 16 / 9; margin: 24px auto 0; border: 0; border-radius: 10px; }
+.trailer-cap { margin: 8px 0 0; font-size: 13px; color: var(--mute); }
+.downloads { display: flex; justify-content: center; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+.dl .os { width: 34px; height: 34px; flex: none; }
+.dl span { display: flex; flex-direction: column; align-items: flex-start; }
+.specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 900px; margin: 22px auto 0; text-align: left; }
+.specs table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.45; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.specs caption { text-align: left; font-weight: 700; font-size: 14px; padding: 0 0 6px; color: var(--fg); }
+.specs th, .specs td { padding: 6px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+.specs thead th { border-top: 0; color: var(--gold); font-weight: 700; text-align: left; }
+.specs tbody th { color: var(--mute); font-weight: 500; white-space: nowrap; text-align: left; }
+.specs td { color: var(--fg); }
+@media (max-width: 720px) { .specs { grid-template-columns: 1fr; } }
+.dl { display: flex; flex-direction: row; gap: 14px; align-items: center; min-width: 240px; padding: 14px 22px; border-radius: 6px; text-decoration: none; color: var(--fg); background: linear-gradient(180deg, var(--panel-hi), var(--panel)); border: 1px solid #8d7d55; box-shadow: inset 0 0 0 1px rgba(240, 196, 106, 0.15); }
+.dl:hover { border-color: var(--gold); }
+.dl b { font-size: 18px; }
+.dl small { color: var(--mute); font-size: 13px; }
+.hero .need { margin: 14px auto 0; max-width: 40em; font-size: 14px; color: var(--mute); }
+
+/* 절 */
+section { padding-block: 48px; border-top: 1px solid var(--line); }
+section.alt { background: var(--band); }
+h2 { margin: 0 0 6px; font-size: 26px; font-weight: 900; text-wrap: balance; }
+h2 + .kicker { margin: 0 0 24px; color: var(--mute); }
+h3 { margin: 0 0 8px; font-size: 19px; font-weight: 700; text-wrap: balance; }
+p { margin: 0 0 12px; }
+.steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 20px; min-width: 0; }
+.card.wide { grid-column: 1 / -1; }
+ol.flow { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+ol.flow li::marker { color: var(--gold); font-weight: 700; }
+.shot { margin: 12px 0 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: #000; }
+.todo { margin: 12px 0 0; padding: 18px; border: 1px dashed var(--line); border-radius: 4px; color: var(--mute); font-size: 14px; text-align: center; }
+.single.narrow { max-width: 420px; margin-top: 10px; }
+.single img { width: 100%; height: auto; }
+.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.phones figure { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #000; }
+.phones img { display: block; width: 100%; height: auto; }
+.phones figcaption { padding: 6px 8px; font-size: 13px; color: var(--mute); background: var(--panel); text-align: center; }
+.phones.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; align-items: start; }
+@media (max-width: 720px) { .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.notice { margin-top: 20px; padding: 16px 20px; border-left: 3px solid var(--ember); background: var(--panel); border-radius: 0 6px 6px 0; }
+.notice p { margin: 0; }
+kbd { font: 500 13px var(--font); padding: 1px 6px; border: 1px solid var(--line); border-radius: 3px; background: var(--panel-hi); }
+code { font-size: 14px; color: var(--gold); }
+
+/* 1단계 */
+.feature { display: grid; gap: 14px; margin-top: 36px; }
+.feature:first-of-type { margin-top: 0; }
+.feature .text { max-width: 44em; }
+.feature .num { color: var(--gold); font-weight: 900; margin-right: 8px; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.gallery figure, .single figure { margin: 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: #000; }
+.gallery figcaption, .single figcaption { padding: 6px 10px; font-size: 13px; color: var(--mute); background: var(--panel); }
+
+/* 2단계: 두 칸 표 */
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid2 article { display: grid; grid-template-rows: auto 1fr; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; min-width: 0; }
+.grid2 .pic { aspect-ratio: 16 / 10; background: #0a0d18; overflow: hidden; }
+.grid2 .pic img { width: 100%; height: 100%; object-fit: cover; }
+.grid2 .body { padding: 14px 16px 16px; }
+.grid2 h3 { font-size: 17px; margin-bottom: 4px; }
+.grid2 p { margin: 0; color: var(--mute); font-size: 15px; }
+
+/* 1단계 좌우 번갈아 */
+.feature.split { grid-template-columns: 2fr 3fr; align-items: center; gap: 28px; }
+.feature.split.rev .text { order: 2; }
+.feature.split.rev { grid-template-columns: 3fr 2fr; }
+
+/* 다운로드: 기기에 맞는 버튼 강조 */
+.downloads .dl.prefer { order: -1; padding: 18px 28px; border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 8px 24px rgba(240, 196, 106, 0.18); }
+.downloads .dl.prefer b { font-size: 20px; }
+.downloads.has-prefer .dl:not(.prefer) { min-width: 0; padding: 10px 16px; opacity: 0.85; }
+.downloads.has-prefer .dl:not(.prefer) .os { width: 24px; height: 24px; }
+.downloads.has-prefer .dl:not(.prefer) b { font-size: 15px; }
+.hero .need { margin: 22px auto 0; max-width: 40em; font-size: 15px; color: var(--fg); padding: 10px 16px; border: 1px solid var(--line); border-radius: 6px; background: rgba(232, 116, 59, 0.08); }
+.specs-fold { max-width: 900px; margin: 0 auto; text-align: left; background: transparent; border: 0; }
+.spec-min { margin: 16px 0 0; text-align: center; font-size: 14px; color: var(--mute); }
+.specs-fold > summary { width: max-content; margin: 8px auto 0; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; font-weight: 500; font-size: 14px; color: var(--fg); border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px; transition: border-color 0.15s, color 0.15s; }
+.specs-fold > summary:hover { border-color: var(--gold); color: var(--gold); }
+.specs-fold > summary::after, .specs-fold[open] > summary::after { content: none; }
+.specs-fold .chev { width: 16px; height: 16px; transition: transform 0.2s; }
+.specs-fold[open] .chev { transform: rotate(180deg); }
+.specs-fold .less, .specs-fold[open] .more { display: none; }
+.specs-fold[open] .less { display: inline; }
+@media (prefers-reduced-motion: reduce) { .specs-fold .chev, .specs-fold > summary { transition: none; } }
+.specs-fold .specs { margin-top: 8px; }
+
+/* 설치 탭 */
+.tablist { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: -4px -4px 16px; }
+.tablist button { font: 700 16px var(--font); color: var(--mute); background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 18px; cursor: pointer; min-height: 44px; }
+.tablist button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--gold); }
+
+/* 위쪽 메뉴 바로가기 */
+.team .jump { margin-left: auto; display: flex; align-items: center; gap: 2px; }
+.team .jump a { color: var(--mute); text-decoration: none; font-size: 14px; padding: 8px 10px; }
+.team .jump a:hover { color: var(--fg); }
+.team .jump .mini-dl { color: #1a1206; background: var(--gold); border-radius: 4px; font-weight: 700; padding: 6px 12px; margin-left: 6px; }
+
+/* 3단계 */
+.single.half { max-width: 50%; }
+ul.more { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+ul.more li { padding-left: 16px; position: relative; color: var(--mute); }
+ul.more li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
+ul.more b { color: var(--fg); font-weight: 700; }
+
+/* 접는 칸 */
+details { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; margin-top: 12px; }
+summary { cursor: pointer; padding: 14px 18px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--gold); font-size: 20px; line-height: 1; }
+details[open] summary::after { content: "−"; }
+.fold { padding: 0 18px 16px; }
+.qa { padding-block: 12px; border-top: 1px solid var(--line); }
+.qa h4 { margin: 0 0 6px; font-size: 16px; }
+.qa p, .qa ul { margin: 0; color: var(--mute); }
+.qa ul { padding-left: 1.2em; }
+.ver { font-variant-numeric: tabular-nums; }
+
+#legal { padding-block: 28px; }
+.legal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; font-size: 11px; line-height: 1.6; }
+.legal h3 { font-size: 13px; margin-bottom: 4px; }
+.legal ul { margin: 0; padding-left: 1.2em; color: var(--mute); display: grid; gap: 2px; }
+.feedback { margin-top: 24px; text-align: center; }
+.feedback a { display: inline-flex; align-items: center; gap: 8px; padding: 12px 26px; border-radius: 6px; background: var(--gold); color: #1a1206; font-weight: 700; text-decoration: none; }
+.feedback a:hover { background: #f6d38e; }
+.feedback p { margin: 8px 0 0; font-size: 14px; color: var(--mute); }
+
+footer { border-top: 1px solid var(--line); background: var(--band); padding-block: 16px calc(16px + env(safe-area-inset-bottom, 0px)); font-size: 11px; line-height: 1.6; }
+footer small { font-size: 11px; }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+footer .links { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+footer .mail { user-select: all; color: var(--fg); }
+footer small { color: var(--mute); }
+
+@media (max-width: 720px) {
+  .steps, .grid2, .legal, ul.more, .gallery { grid-template-columns: 1fr; }
+  .dl { min-width: 0; flex: 1 1 100%; }
+  .single.half { max-width: 100%; }
+  .feature.split, .feature.split.rev { grid-template-columns: 1fr; }
+  .feature.split.rev .text { order: 0; }
+  .team .jump a:not(.mini-dl) { display: none; }
+  section { padding-block: 36px; }
+}
+
+/* ===== 테마 B: 시네마틱 다크 (사용자 2026-12-17 확정 — 이 블록을 지우면 A로 돌아감) =====
+   거의 검은 바탕 + 로고 불꽃의 주황, 맨 위는 전투 장면을 화면 폭 가득 깔고 로고 · 다운로드를 얹음 */
+:root {
+  --bg: #09090b;
+  --band: #0f0f12;
+  --panel: #141418;
+  --panel-hi: #1c1c22;
+  --line: #2a2a32;
+  --fg: #f2efe9;
+  --mute: #b3ada4;
+  --gold: #ff8a3d;
+  --ember: #ff7a2f;
+}
+.team { background: rgba(9, 9, 11, 0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.team .brand { color: var(--gold); }
+.hero {
+  position: relative;
+  padding-block: 56px 52px;
+  background:
+    linear-gradient(180deg, rgba(9, 9, 11, 0.45) 0%, rgba(9, 9, 11, 0.62) 40%, rgba(9, 9, 11, 0.9) 78%, var(--bg) 100%),
+    image-set(url("img/hero_thumb-800.webp") 1x, url("img/hero_thumb.webp") 2x) center / cover no-repeat,
+    var(--bg);
+}
+.hero h1 { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7); }
+.hero .sub, .hero .lead { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8); }
+.hero .logo { filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.6)); }
+.chip.trial { background: var(--ember); color: #160a02; }
+.chip.ver { border-color: rgba(255, 255, 255, 0.35); background: rgba(9, 9, 11, 0.5); }
+.trailer { box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6); }
+.dl { border-radius: 999px; background: rgba(20, 20, 24, 0.85); border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: none; }
+.dl:hover { border-color: var(--gold); }
+.downloads .dl.prefer { background: var(--ember); border-color: var(--ember); color: #160a02; box-shadow: 0 10px 30px rgba(255, 122, 47, 0.35); }
+.downloads .dl.prefer small { color: rgba(22, 10, 2, 0.75); }
+.hero .need { background: rgba(9, 9, 11, 0.72); border-color: rgba(255, 138, 61, 0.45); }
+section { border-top-color: #1b1b21; }
+.card, .grid2 article, details, .specs table { border-radius: 10px; }
+.shot, .gallery figure, .single figure { border-radius: 10px; border-color: #24242b; }
+.notice { border-left-color: var(--ember); border-radius: 0 10px 10px 0; }
+.feedback a { background: var(--ember); color: #160a02; border-radius: 999px; }
+.feedback a:hover { background: #ff9a5c; }
+.team .jump .mini-dl { background: var(--ember); color: #160a02; border-radius: 999px; }
+.tablist button[aria-selected="true"] { border-bottom-color: var(--ember); }
+/* 그림 확대: 누르면 화면 가득 (닫기 = 아무 곳이나 누르기 · 뒤로 가기 · Esc) */
+img.zoomable { cursor: zoom-in; }
+.lb { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(0, 0, 0, 0.9); cursor: zoom-out; }
+.lb[hidden] { display: none; }
+.lb img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 4px; box-shadow: none; }
+</style>
+</head>
+<body>
+
+<header class="team">
+  <div class="wrap">
+    <a class="brand" href="../">Project Reforged</a>
+    <nav aria-label="프로젝트">
+      <a href="#top" aria-current="page">용의 기사 2 리포지드 버전</a>
+    </nav>
+    <nav class="jump" aria-label="이 페이지">
+      <a href="#guide">설치</a><a href="#changes">바뀐 점</a><a href="#info">자주 묻는 질문</a>
+      <a class="mini-dl" href="#download">다운로드</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="brandrow">
+        <img class="logo" src="img/logo.png" alt="용의 기사 2 Reforged Version 로고">
+        <div class="titles">
+          <h1>용의 기사 2 리포지드 버전</h1>
+          <p class="sub">팬메이드 AI 리마스터 프로젝트</p>
+          <div class="meta"><span class="chip trial">체험판</span><span class="chip ver">버전 0.5.0</span></div>
+        </div>
+      </div>
+      <p class="lead">원작 DOS 한국어판 「용의 기사 2」를 지금의 PC와 휴대폰에 맞게 다듬은 비공식 팬메이드 리마스터입니다. 이번 체험판에서는 1~5장까지 플레이할 수 있습니다.</p>
+
+      <a class="trailer" data-yt="sZgvavb-US4" href="https://youtu.be/sZgvavb-US4" target="_blank" rel="noopener" aria-label="트레일러 보기 (YouTube)">
+        <img src="img/trailer.webp" srcset="img/trailer-800.webp 800w, img/trailer.webp 1280w" sizes="(max-width: 560px) 100vw, 520px" alt="트레일러 영상 썸네일" width="1280" height="720">
+        <svg class="play" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.3.3 34 .3 34 .3S12.7.3 7.4 1.7c-2.9.8-5.1 3.1-5.9 6C.1 13 .1 24 .1 24s0 11 1.4 16.3c.8 2.9 3 5.2 5.9 6 5.3 1.4 26.6 1.4 26.6 1.4s21.3 0 26.6-1.4c2.9-.8 5.1-3.1 5.9-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M27 34.5 45 24 27 13.5z" fill="#fff"/></svg>
+      </a>
+      <p class="trailer-cap">트레일러 — 누르면 재생됩니다</p>
+
+      <p class="need" id="download">원작 DOS 한국어판 「용의 기사 2」(지관, 1995) 게임 파일이 있어야 실행할 수 있습니다. 원작 파일은 포함되어 있지 않습니다.</p>
+      <div class="downloads">
+        <a class="dl" data-os="windows" href="https://github.com/project-reforged/fd2r/releases/download/v0.5.0/FD2R-0.5.0-windows.zip" data-goatcounter-click="download/0.5.0/windows" data-goatcounter-title="Windows 0.5.0">
+          <svg class="os" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="#f25022"/><rect x="17" y="1" width="14" height="14" fill="#7fba00"/><rect x="1" y="17" width="14" height="14" fill="#00a4ef"/><rect x="17" y="17" width="14" height="14" fill="#ffb900"/></svg>
+          <span><b>Windows 다운로드</b><small>v0.5.0 · PC용 · zip · 284MB</small></span>
+        </a>
+        <a class="dl" data-os="android" href="https://github.com/project-reforged/fd2r/releases/download/v0.5.0/FD2R-0.5.0-android.apk" data-goatcounter-click="download/0.5.0/android" data-goatcounter-title="Android 0.5.0">
+          <svg class="os" viewBox="0 0 32 36" aria-hidden="true" fill="#3ddc84"><path d="M9.2 3.1 7.6.6a.4.4 0 0 1 .7-.4L10 2.8a10 10 0 0 1 12 0L23.7.2a.4.4 0 0 1 .7.4l-1.6 2.5A9 9 0 0 1 26 10H6a9 9 0 0 1 3.2-6.9zM11 6.6a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zm10 0a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/><path d="M6 11.5h20V26a2 2 0 0 1-2 2h-1.5v5a2 2 0 0 1-4 0v-5h-5v5a2 2 0 0 1-4 0v-5H8a2 2 0 0 1-2-2z"/><rect x="0.5" y="11.5" width="4" height="12" rx="2"/><rect x="27.5" y="11.5" width="4" height="12" rx="2"/></svg>
+          <span><b>Android 다운로드</b><small>v0.5.0 · 모바일용 · APK · 285MB</small></span>
+        </a>
+      </div>
+      <p class="spec-min">최소 사양 · Windows 10 / Android 10 이상 (64비트)</p>
+      <details class="specs-fold">
+        <summary><span class="more">사양 자세히 보기</span><span class="less">사양 접기</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="specs">
+        <table>
+          <caption>Windows</caption>
+          <thead><tr><th></th><th>최소</th><th>권장</th></tr></thead>
+          <tbody>
+            <tr><th>운영체제</th><td>Windows 10 64비트</td><td>Windows 10 / 11 64비트</td></tr>
+            <tr><th>CPU</th><td>2코어 4스레드<br>Core i3 6세대 / Ryzen 3 2000 이상</td><td>4코어 8스레드<br>Core i5 8세대 / Ryzen 5 2000 이상</td></tr>
+            <tr><th>메모리</th><td>4GB</td><td>8GB</td></tr>
+            <tr><th>그래픽</th><td>OpenGL 3.3 지원<br>Intel UHD 620급 이상</td><td>외장 그래픽 또는<br>Iris Xe · Radeon 680M급</td></tr>
+            <tr><th>저장 공간</th><td>1GB 이상</td><td>1GB 이상</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>Android</caption>
+          <thead><tr><th></th><th>최소</th><th>권장</th></tr></thead>
+          <tbody>
+            <tr><th>운영체제</th><td>Android 10 이상<br>64비트 ARM</td><td>Android 11 이상</td></tr>
+            <tr><th>칩셋</th><td>Snapdragon 660 / Exynos 9611 / Helio G85급</td><td>Snapdragon 778G / Exynos 1280 / Dimensity 900급</td></tr>
+            <tr><th>메모리</th><td>4GB</td><td>6GB 이상</td></tr>
+            <tr><th>그래픽</th><td>OpenGL ES 3.0</td><td>OpenGL ES 3.0</td></tr>
+            <tr><th>저장 공간</th><td>2GB 이상</td><td>2GB 이상</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </details>
+    </div>
+  </div>
+
+  <section id="guide">
+    <div class="wrap">
+      <h2>설치와 실행</h2>
+      <p class="kicker">처음 한 번만 원작 파일을 고르면 됩니다.</p>
+
+      <div class="steps">
+        <div class="card wide">
+          <h3>원작 파일 준비</h3>
+          <p>원작 DOS 한국어판 「용의 기사 2」(지관, 1995) 게임 파일이 있어야 실행할 수 있습니다. FD2.EXE와 .DAT 파일들이 있는 원작 게임 폴더를 zip으로 압축해 준비해 주세요. 원작 파일은 포함되어 있지 않습니다.</p>
+          <p>위 외의 버전들이나 개조 버전들은 실행을 보장할 수 없습니다.</p>
+          <p>zip은 원작 게임 폴더를 우클릭한 뒤 「압축 대상 → ZIP 파일」로 만들 수 있습니다.</p>
+        </div>
+
+        <div class="card wide tabs" id="install">
+          <div class="tablist" role="tablist" aria-label="설치할 기기">
+            <button role="tab" id="tab-windows" aria-controls="pane-windows" aria-selected="true">Windows</button>
+            <button role="tab" id="tab-android" aria-controls="pane-android" aria-selected="false" tabindex="-1">Android</button>
+          </div>
+        <div class="pane" role="tabpanel" id="pane-windows" aria-labelledby="tab-windows">
+          <ol class="flow">
+            <li>내려받은 게임 파일의 압축을 원하는 폴더에 풀어주세요.</li>
+            <li>폴더 안의 <code>FD2R.exe</code>를 실행합니다.</li>
+            <li>Windows SmartScreen 경고 창이 뜨면 「추가 정보」를 누른 뒤 「실행」을 선택해 주세요.
+              <div class="single" style="max-width:640px;margin-top:10px"><figure><img src="img/a3_smartscreen.webp" width="1088" height="497" alt="Windows의 PC 보호 창: 추가 정보를 누르면 실행 단추가 나타남" loading="lazy"><figcaption>「추가 정보」 → 「실행」</figcaption></figure></div>
+            </li>
+            <li>첫 실행 화면에서 「zip 파일 선택」을 눌러 준비해 둔 원작 zip 파일을 고릅니다.</li>
+          </ol>
+        </div>
+        <div class="pane" role="tabpanel" id="pane-android" aria-labelledby="tab-android" hidden>
+          <ol class="flow">
+            <li>준비한 원작 zip 파일을 휴대폰에 옮겨 둡니다.</li>
+            <li>삼성 갤럭시 One UI 6 이상에서는 설정 &gt; 보안 및 개인정보 보호 &gt; 추가 보안 설정에서 「보안 위험 자동 차단」을 꺼 주세요. 켜져 있으면 설치가 막힙니다.
+              <div class="single narrow"><figure><img src="img/a5_autoblock.webp" width="720" height="284" alt="추가 보안 설정의 보안 위험 자동 차단 스위치" loading="lazy"><figcaption>「보안 위험 자동 차단」 끄기</figcaption></figure></div>
+            </li>
+            <li>내려받은 APK 파일을 엽니다. 「출처를 알 수 없는 앱」 안내가 뜨면 「설정」을 눌러 그 앱(예: 내 파일)을 허용하고 돌아와 「설치」를 누릅니다.
+              <div class="phones">
+                <figure><img src="img/a4_1_block.webp" width="720" height="1490" alt="출처를 알 수 없는 앱 설치 안내" loading="lazy"><figcaption>「설정」</figcaption></figure>
+                <figure><img src="img/a4_2_allow.webp" width="720" height="1490" alt="출처를 알 수 없는 앱 설치 허용 화면" loading="lazy"><figcaption>앱 허용 켜기</figcaption></figure>
+                <figure><img src="img/a4_3_install.webp" width="720" height="1490" alt="설치 확인 창" loading="lazy"><figcaption>「설치」</figcaption></figure>
+              </div>
+            </li>
+            <li>「출처를 알 수 없는 앱 설치」 같은 보안 경고가 뜨면 「무시하고 설치」(또는 「그래도 설치」)를 누릅니다.
+              <div class="phones">
+                <figure><img src="img/a4_4_warn.webp" width="720" height="1490" alt="보안 경고 창" loading="lazy"><figcaption>「무시하고 설치」</figcaption></figure>
+              </div>
+            </li>
+            <li>「Google Play 프로텍트 · 앱 검사 권장됨」 창이 뜨면 「앱 검사」를 눌러 검사가 끝난 뒤 설치하거나, 「세부정보 더보기」를 펼쳐 「검사 없이 설치」를 누릅니다.
+              <div class="phones pair">
+                <figure><img src="img/a4_5_protect.webp" width="654" height="750" alt="Google Play 프로텍트 앱 검사 권장됨 창" loading="lazy"><figcaption>「앱 검사」 또는 「세부정보 더보기」</figcaption></figure>
+                <figure><img src="img/a4_6_noscan.webp" width="654" height="902" alt="세부정보를 펼친 뒤 나타나는 검사 없이 설치" loading="lazy"><figcaption>「검사 없이 설치」</figcaption></figure>
+              </div>
+            </li>
+            <li>「열기」로 실행하고, 첫 실행 화면에서 「zip 파일 선택」을 눌러 원작 zip 파일을 고릅니다.
+              <br>파일 고르는 창이 「최근」으로 열려 zip이 보이지 않으면 왼쪽 위 ☰를 누릅니다. zip을 다운로드 폴더에 받았다면 「다운로드」를, 다른 곳에 옮겨 두었다면 휴대폰 이름(기기마다 다름)을 고른 뒤 zip을 넣어 둔 폴더로 찾아 들어갑니다.
+              <div class="phones pair">
+                <figure><img src="img/a6_1_menu.webp" width="720" height="745" alt="파일 고르는 창의 왼쪽 메뉴: 최근, 다운로드, 휴대폰 이름" loading="lazy"><figcaption>☰ → 「다운로드」 또는 휴대폰 이름</figcaption></figure>
+                <figure><img src="img/a6_2_phone.webp" width="720" height="1135" alt="휴대폰 이름을 고르면 나오는 폴더 목록" loading="lazy"><figcaption>zip을 넣어 둔 폴더로 이동</figcaption></figure>
+              </div>
+            </li>
+          </ol>
+          <p style="margin-top:12px;color:var(--mute);font-size:14px">루팅된 기기·에뮬레이터에서는 실행할 수 없습니다. PC에서는 Windows판을 이용해 주세요.</p>
+        </div>
+        </div>
+
+        <div class="card wide">
+          <h3>첫 실행</h3>
+          <p>처음 실행하면 아래 화면이 나옵니다. 「zip 파일 선택」을 눌러 준비해 둔 원작 zip 파일을 고르면 됩니다. 한 번 고르면 다음부터는 묻지 않습니다.</p>
+          <div class="single half"><figure><img src="img/a_picker.webp" srcset="img/a_picker-800.webp 800w, img/a_picker.webp 1600w" sizes="(max-width: 720px) 100vw, 50vw" alt="원작 zip 파일 선택 화면" loading="lazy"><figcaption>원작 zip 파일 고르기</figcaption></figure></div>
+        </div>
+      </div>
+
+      <div class="notice">
+        <p>원작 게임 파일을 기반으로 하며, 원작 파일이 있어야 실행할 수 있습니다.<br>이 게임과 게임에 포함된 리소스의 재배포·추출·2차 사용을 금지합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="changes" class="alt">
+    <div class="wrap">
+      <h2>무엇이 바뀌었나</h2>
+      <p class="kicker">원작의 이야기와 밸런스는 그대로, 보고 다루는 방식을 새로 만들었습니다.</p>
+
+      <div class="feature">
+        <div class="text">
+          <h3><span class="num">01</span>새 조작 방식</h3>
+          <p>마우스와 터치에 맞춰 전투 조작을 새로 만들었습니다.<br>아군을 고르면 이동할 수 있는 칸, 공격 범위, 적의 공격이 닿는 위험 칸(보라)과 커맨드 바가 함께 보입니다.<br>이동과 공격을 따로 고를 필요 없이, 공격 범위 안의 적을 바로 누르면 알맞은 자리로 걸어가 공격합니다.<br>적을 고르거나 마법을 조준하면, 실행하기 전에 예상 피해와 명중률, 반격 여부를 보여 주는 전투 예측 창이 뜹니다.</p>
+        </div>
+        <div class="gallery">
+          <figure><img src="img/s1_control_select.webp" srcset="img/s1_control_select-800.webp 800w, img/s1_control_select.webp 1600w" sizes="(max-width: 720px) 100vw, 50vw" alt="아군을 고른 화면: 이동·공격·위험 범위와 커맨드 바" loading="lazy"><figcaption>아군 선택 — 범위와 커맨드 바</figcaption></figure>
+          <figure><img src="img/s1_control_preview.webp" srcset="img/s1_control_preview-800.webp 800w, img/s1_control_preview.webp 1600w" sizes="(max-width: 720px) 100vw, 50vw" alt="적을 고른 화면: 전투 예측 창" loading="lazy"><figcaption>적 선택 — 전투 예측</figcaption></figure>
+          <figure><img src="img/s1_control_magic.webp" srcset="img/s1_control_magic-800.webp 800w, img/s1_control_magic.webp 1600w" sizes="(max-width: 720px) 100vw, 50vw" alt="공격 마법 조준 화면" loading="lazy"><figcaption>마법 조준</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="feature split">
+        <div class="text">
+          <h3><span class="num">02</span>HD 그래픽</h3>
+          <p>필드와 전투 장면, 마법 효과를 고해상도로 다듬었습니다. 글자와 창도 지금 화면에 맞춰 선명하게 새로 그렸습니다. 넓은 화면에서는 필드를 가로로 더 넓게 볼 수 있습니다.</p>
+        </div>
+        <div class="single"><figure><img src="img/s1_hd_battle.webp" srcset="img/s1_hd_battle-800.webp 800w, img/s1_hd_battle.webp 1600w" sizes="(max-width: 720px) 100vw, 50vw" alt="HD 전투 장면" loading="lazy"><figcaption>1장 전투 장면</figcaption></figure></div>
+      </div>
+
+      <div class="feature split rev">
+        <div class="text">
+          <h3><span class="num">03</span>새로 그린 초상화와 표정</h3>
+          <p>등장인물의 초상화를 새로 그리고, 대사 분위기에 맞춰 기쁨·슬픔·놀람·분노 같은 표정으로 바뀌게 했습니다.<br>마을 가게의 NPC도 새로 그렸습니다.<br>원작 초상화가 더 익숙하다면 설정에서 언제든 바꿀 수 있습니다.</p>
+        </div>
+        <div class="single"><figure><img src="img/s1_faces.webp" srcset="img/s1_faces-800.webp 800w, img/s1_faces.webp 1600w" sizes="(max-width: 720px) 100vw, 50vw" alt="사울·유니의 표정과 무기점·도구점 NPC" loading="lazy"><figcaption>사울 · 유니의 표정, 무기점 · 도구점 NPC</figcaption></figure></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="more">
+    <div class="wrap">
+      <h2>더 편해진 것들</h2>
+      <p class="kicker">긴 전투와 마을 정비를 짧고 편하게.</p>
+      <div class="grid2">
+        <article><div class="pic"><img src="img/s2_fast.webp" srcset="img/s2_fast-800.webp 800w, img/s2_fast.webp 1600w" sizes="(max-width: 720px) 100vw, 50vw" alt="3배속과 간편 전투" loading="lazy"></div><div class="body"><h3>3배속 · 전투 연출 끄기</h3><p>오른쪽 위 「빠르게」 버튼(PC는 <kbd>Shift</kbd>)으로 3배속으로 진행하고, 전투 연출을 끄면 짧은 패널로 바로 결과를 봅니다.</p></div></article>
+        <article><div class="pic"><img src="img/s2_save.webp" srcset="img/s2_save-800.webp 800w, img/s2_save.webp 1600w" sizes="(max-width: 720px) 100vw, 50vw" alt="불러오기 화면" loading="lazy"></div><div class="body"><h3>자동 저장 · 세이브 옮기기</h3><p>턴이 시작될 때마다 최대 20개까지 자동으로 저장되고, 턴 시작 직후가 아니어도 원하는 때 언제든 저장할 수 있습니다. 세이브 이전 코드로 PC와 Android 사이에 저장을 옮길 수도 있습니다.</p></div></article>
+        <article><div class="pic"><img src="img/s2_sortie.webp" srcset="img/s2_sortie-800.webp 800w, img/s2_sortie.webp 1600w" sizes="(max-width: 720px) 100vw, 50vw" alt="출진 편성 화면" loading="lazy"></div><div class="body"><h3>출진 편성</h3><p>다음 장의 배치 위치를 지도로 미리 보며 출전 순서를 정하고, 다음 장의 적 배치와 보물상자 목록도 확인할 수 있습니다. 그 자리에서 장비와 물건 교환까지 할 수 있습니다.</p></div></article>
+        <article><div class="pic"><img src="img/s2_status.webp" srcset="img/s2_status-800.webp 800w, img/s2_status.webp 1600w" sizes="(max-width: 720px) 100vw, 50vw" alt="상태 화면" loading="lazy"></div><div class="body"><h3>상태 화면</h3><p>능력치·소지품·마법을 한 화면에 모았고, 각 능력치를 누르면(PC는 마우스를 올리면) 뜻을 알려 주는 설명이 뜹니다. <kbd>?</kbd>를 누르면 직업 설명과 성장치를 볼 수 있습니다.</p></div></article>
+        <article><div class="pic"><img src="img/s2_level.webp" srcset="img/s2_level-800.webp 800w, img/s2_level.webp 1200w" sizes="(max-width: 720px) 100vw, 50vw" alt="교회의 레벨업 창" loading="lazy"></div><div class="body"><h3>교회에 레벨업 기능 추가</h3><p>교회에서 돈을 내고 대원의 레벨을 올릴 수 있습니다. 늦게 합류해 레벨이 뒤처진 동료나, 앞 장에서 레벨을 만족할 만큼 올리지 못한 동료를 따라잡게 하려고 새로 넣은 기능입니다.</p></div></article>
+        <article><div class="pic"><img src="img/s2_black.webp" srcset="img/s2_black-800.webp 800w, img/s2_black.webp 1216w" sizes="(max-width: 720px) 100vw, 50vw" alt="마을의 암시장 명판과 암시장 주인" loading="lazy"></div><div class="body"><h3>암시장</h3><p>원작에도 등장했던 암시장을 편하게 이용할 수 있도록 마을에 늘 열어 두었습니다.</p></div></article>
+        <article><div class="pic"><img src="img/s2_bars.webp" alt="유닛의 버프·디버프 아이콘" loading="lazy"></div><div class="body"><h3>버프 · 디버프 표시</h3><p>걸린 버프와 상태 이상이 유닛 HP 바 위에 아이콘으로 붙어 직관적으로 확인 가능하게 했고, 지속 시간도 상태 UI를 통해 확인 가능하도록 했습니다.</p></div></article>
+        <article><div class="pic"><img src="img/s2_stats.webp" srcset="img/s2_stats-800.webp 800w, img/s2_stats.webp 1600w" sizes="(max-width: 720px) 100vw, 50vw" alt="전투 통계 화면" loading="lazy"></div><div class="body"><h3>전투 통계</h3><p>장을 마치면 대원별 입힌 피해·받은 피해·치유량과 공격·피격 횟수를 보여 주고, 주점에서도 다시 볼 수 있습니다.</p></div></article>
+      </div>
+
+      <h3 style="margin-top:36px">그 밖에</h3>
+      <ul class="more">
+        <li><b>원작 밸런스 유지 · 원작 버그 수정</b> — 전투 공식과 능력치는 그대로 유지하고, 로테만 영입 버그 같은 원작의 여러 버그들은 고쳤습니다.</li>
+        <li><b>대사 교정</b> — 원작 느낌을 최대한 살리면서, 어색한 맥락은 대만 원문을 참고해 다듬었습니다.</li>
+        <li><b>빨라진 진행 연출</b> — 행동할 때마다 진행을 멈추던 경험치 획득 창과, 버프·디버프가 걸리고 풀리는 연출을 개선하여 게임 전체의 속도감을 높였습니다.</li>
+        <li><b>레벨업 성장 보정</b> — 이번 레벨업 때 최소치만큼 오른 능력치는 다음 레벨업에서 반드시 최대치만큼 오르게 하고, 전직 때는 반드시 최대치만큼 스탯이 상승하도록 했습니다. 이를 통해 운에 의해 캐릭터 스펙이 크게 좌우되던 것을 보정하도록 했습니다.</li>
+        <li><b>숨은 보물 위치 표시</b> — 숨겨진 보물 자리가 금색 별빛으로 반짝입니다.</li>
+        <li><b>전황보기</b> — 맵 전체를 작은 지도로 보고, 아직 찾지 못한 보물 목록도 확인할 수 있습니다.</li>
+        <li><b>인트로 · 아웃트로 건너뛰기</b> — 오른쪽 위 SKIP으로 장의 시작·끝 연출을 넘깁니다.</li>
+        <li><b>대화 기록 · 1턴부터 다시</b> — 지난 대사를 다시 읽고, 메뉴에서 지금 장을 1턴부터 다시 시작할 수 있습니다.</li>
+        <li><b>마을 편의 기능</b> — 물건 교환·팔기·장비를 대원 목록과 소지품이 함께 보이는 한 창에서 하고, 상점에서는 받을 대원이 이미 가진 같은 종류 물건 수를 보며 고를 수 있습니다. 전직 화면은 지금 직업과 전직할 직업을 카드로 나란히 놓고 성장치를 비교해 고릅니다.</li>
+        <li><b>가이드 · 도움말</b> — 1장에서 바뀐 조작을 짧게 안내하고, 메뉴의 도움말에서 다시 볼 수 있습니다.</li>
+        <li><b>피격 영역 한눈에 보기</b> — 버튼 하나로 적 전체의 공격이 닿는 칸을 켜고 끌 수 있습니다.</li>
+        <li><b>전투 연출 세부 설정</b> — 연출을 켜기·아군만·끄기로 고르고, NPC 공격이나 보스 전투만 따로 켜 둘 수 있습니다.</li>
+        <li><b>유닛 이동 속도</b> — 맵 위 유닛이 걷는 속도를 세 단계로 고를 수 있습니다.</li>
+        <li><b>게임 오버 뒤 바로 다시</b> — 게임 오버 화면에서 1턴부터 다시 하거나 불러오기로 바로 이어 갈 수 있습니다.</li>
+        <li><b>PC 키보드 단축키</b> — 마우스 없이 키보드만으로도 모든 조작을 할 수 있습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="info" class="alt">
+    <div class="wrap">
+      <h2>버전과 자주 묻는 질문</h2>
+      <details>
+        <summary>버전 기록</summary>
+        <div class="fold">
+          <div class="qa"><h4 class="ver">0.5.0 · 체험판</h4><p>체험판 첫 공개 (1~5장)</p></div>
+        </div>
+      </details>
+      <details>
+        <summary>자주 묻는 질문</summary>
+        <div class="fold">
+          <div class="qa"><h4>필요한 원작 파일은 무엇인가요?</h4>
+            <p>DOS판 「용의 기사 2」 한국어판(지관, 1995)의 원작 게임 폴더를 zip으로 압축해 주세요. 폴더에 아래 파일이 모두 있어야 합니다.</p>
+            <ul><li><code>FIGANI.DAT</code> <code>ANI.DAT</code> <code>FDOTHER.DAT</code> <code>DATO.DAT</code> <code>FDSHAP.DAT</code> <code>FDICON.B24</code> <code>BG.DAT</code> <code>TAI.DAT</code> <code>FDMUS.DAT</code></li></ul>
+          </div>
+          <div class="qa"><h4>다른 버전이나 개조 버전 원작도 쓸 수 있나요?</h4><p>DOS 한국어판 원본을 기준으로 만들었습니다. 그 외 버전이나 개조 버전은 실행을 보장할 수 없습니다. 루팅된 기기·에뮬레이터에서는 실행할 수 없습니다.</p></div>
+          <div class="qa"><h4>인터넷 연결이 필요한가요?</h4><p>리메이크 리소스 팩을 내려받을 때와, 동의한 경우 버그 제보를 자동으로 보낼 때만 인터넷을 씁니다. 그 외에는 인터넷 연결이 필요하지 않습니다.</p></div>
+          <div class="qa"><h4>체험판 세이브를 정식판에서 이어 할 수 있나요?</h4><p>네. 정식판이 나오면 체험판 위에 덮어 설치하면 됩니다. 남긴 세이브와 5장 마지막 턴 자동 저장이 그대로 이어지고, 정식판 첫 실행 때 원작 zip 고르기와 리소스 받기를 한 번 다시 합니다.</p></div>
+          <div class="qa"><h4>Windows에서 데이터를 모두 지우려면?</h4><p>게임 폴더를 지운 뒤 <code>%APPDATA%\FD2R</code>(세이브·설정)와 <code>%LOCALAPPDATA%\FD2R</code>를 지우면 됩니다. <code>%APPDATA%\FD2R</code>를 지우면 세이브도 함께 지워집니다.</p></div>
+          <div class="qa"><h4>버그 자동 제보로 수집하는 정보는 무엇인가요?</h4><p>버전과 최근 게임 기록, 그리고 일부 참고용 정보가 전송되며, IP를 비롯한 일체의 개인정보는 수집되지 않습니다. 자동 전송은 게임 설정의 「버그 제보 자동 전송」에서 언제든 켜고 끌 수 있습니다.</p></div>
+        </div>
+      </details>
+      <div class="feedback">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSft6ePc9rrBWbJ-o0ZmCKN9CJk1G_uqZIzsMeFpZEGMW4O2Sw/viewform" target="_blank" rel="noopener">체험판 피드백 보내기</a>
+        <p>오류는 게임 메뉴의 「버그 제보」로 보내 주세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="legal">
+    <div class="wrap legal">
+      <div>
+        <h3>저작권</h3>
+        <ul>
+          <li>「용의 기사 2 리포지드 버전」은 원작 「용의 기사 2」의 비공식 팬메이드 AI 리마스터 프로젝트이며, 원작사와는 무관합니다.</li>
+          <li>영리를 목적으로 하지 않으며, 판매나 유료 배포를 금지합니다.</li>
+          <li>원작의 모든 권리는 원작자와 원작 IP 보유자에게 있습니다.</li>
+          <li>이 게임과 게임에 포함된 리소스의 재배포·추출·2차 사용을 금지합니다.</li>
+          <li>IP 권리자의 요청에 따라 배포가 중단될 수 있습니다.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>오픈소스 라이선스</h3>
+        <ul>
+          <li>Godot Engine (MIT License)</li>
+          <li>Noto Sans KR, New Rocker 글꼴 (SIL Open Font License)</li>
+          <li>전문은 게임 타이틀 화면의 「Made with Godot · Licenses」에서 볼 수 있습니다.</li>
+          <li>Android 로봇은 Google이 만들어 공유한 저작물을 바탕으로 하며 CC BY 3.0 라이선스를 따릅니다. Windows는 Microsoft의 상표입니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <span>문의 <span class="mail">cmaknight@gmail.com</span></span>
+    </div>
+    <small>© Project Reforged · 비공식 비영리 팬 프로젝트</small>
+  </div>
+</footer>
+
+<script>
+// 트레일러: 썸네일을 누르면 그 자리에서 재생 (youtube-nocookie, 누르기 전에는 YouTube를 부르지 않음)
+document.querySelectorAll('.trailer[data-yt]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0';
+    f.title = '트레일러';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.className = 'trailer-frame';
+    a.replaceWith(f);
+  });
+});
+</script>
+<script>
+// 기기에 맞는 다운로드 버튼을 앞에 크게, 설치 탭도 그 기기로
+(function () {
+  var ua = navigator.userAgent || '';
+  var os = /Android/i.test(ua) ? 'android' : (/Windows/i.test(ua) ? 'windows' : '');
+  if (os) {
+    var b = document.querySelector('.dl[data-os="' + os + '"]');
+    if (b) { b.classList.add('prefer'); b.parentNode.classList.add('has-prefer'); }
+  }
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tablist [role="tab"]'));
+  function pick(t) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pick(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        pick(n); n.focus();
+      }
+    });
+  });
+  // 설치 탭: Android나 다른 모바일 기기(iPhone · iPad 등)면 Android, 그 밖에는 Windows
+  var mobile = os === 'android' || (navigator.userAgentData && navigator.userAgentData.mobile) ||
+      /iPhone|iPad|iPod|Mobi/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  pick(document.getElementById(mobile ? 'tab-android' : 'tab-windows'));
+})();
+</script>
+<script>
+// 그림 확대: 스크린샷을 누르면 따로 뜬 층에 화면 가득, 큰 원본(srcset의 가장 큰 판)으로
+(function () {
+  var lb = document.createElement('div');
+  lb.className = 'lb'; lb.hidden = true;
+  lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
+  var big = document.createElement('img');
+  lb.appendChild(big);
+  document.body.appendChild(lb);
+  function largest(el) {
+    var best = el.getAttribute('src'), w = 0;
+    (el.getAttribute('srcset') || '').split(',').forEach(function (s) {
+      var p = s.trim().split(/\s+/), n = parseInt(p[1], 10) || 0;
+      if (p[0] && n > w) { w = n; best = p[0]; }
+    });
+    return best;
+  }
+  function show(el) {
+    big.src = el.currentSrc || el.src;
+    big.alt = el.alt;
+    var url = largest(el);
+    if (url && big.src.indexOf(url) < 0) {
+      var pre = new Image();
+      pre.onload = function () { if (!lb.hidden) big.src = url; };
+      pre.src = url;
+    }
+    lb.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    history.pushState({ lb: 1 }, '');
+  }
+  function hide() {
+    lb.hidden = true;
+    big.removeAttribute('src');
+    document.documentElement.style.overflow = '';
+  }
+  document.querySelectorAll('main img').forEach(function (el) {
+    if (el.closest('.trailer') || el.classList.contains('logo')) return;
+    el.classList.add('zoomable');
+    el.addEventListener('click', function () { show(el); });
+  });
+  lb.addEventListener('click', function () { history.back(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) history.back(); });
+  window.addEventListener('popstate', function () { if (!lb.hidden) hide(); });
+})();
+</script>
+<script data-goatcounter="https://projectreforged.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
