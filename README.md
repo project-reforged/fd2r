@@ -9,8 +9,8 @@
 
 | | 파일 | |
 | --- | --- | --- |
-| Windows (PC용) | [FD2R-0.5.0-windows.zip](https://github.com/project-reforged/fd2r/releases/download/v0.5.0/FD2R-0.5.0-windows.zip) | Windows 10 이상, 64비트 |
-| Android (모바일용) | [FD2R-0.5.0-android.apk](https://github.com/project-reforged/fd2r/releases/download/v0.5.0/FD2R-0.5.0-android.apk) | Android 10 이상, 64비트 |
+| Windows (PC용) | [FD2R-0.5.1-windows.zip](https://github.com/project-reforged/fd2r/releases/download/v0.5.1/FD2R-0.5.1-windows.zip) | Windows 10 이상, 64비트 |
+| Android (모바일용) | [FD2R-0.5.1-android.apk](https://github.com/project-reforged/fd2r/releases/download/v0.5.1/FD2R-0.5.1-android.apk) | Android 10 이상, 64비트 |
 
 설치 방법과 사양, 자주 묻는 질문은 [소개 페이지](https://project-reforged.github.io/fd2r/)에 있습니다.
 
